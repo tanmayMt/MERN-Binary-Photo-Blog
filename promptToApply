@@ -1,0 +1,29 @@
+
+I need to refactor my existing MERN Stack project's image upload functionality. 
+
+Currently, my project uses a library (like Multer) to store images in a local directory/filesystem. 
+I want to change this to store the images directly in MongoDB as Binary Data (Buffer), using 'express-formidable' and 'fs'.
+
+Here is the specific behavior I need:
+
+1.  **Backend Dependencies**: Replace my current upload middleware with `express-formidable`.
+2.  **Database Model**: Update my Mongoose Schema to store the photo as an object: `{ data: Buffer, contentType: String }`.
+3.  **Create/Update Logic**: In the controller, read the file using `fs.readFileSync` and store it in the database.
+4.  **Retrieval Logic**: Create a specific route (e.g., `/api/v1/product/photo/:id`) that serves the raw binary image data with the correct Content-Type header.
+5.  **Optimization**: Update the "Get All" route to exclude the heavy photo data (`.select("-photo")`) so the app remains fast.
+6.  **Frontend**: Update my React component to:
+    *   Send data using `FormData`.
+    *   Display the image using the new API endpoint (`src="/api/.../photo/:id"`) instead of a static file path.
+
+---
+
+Here is my current code. Please refactor it to match the requirements above.
+
+**1. My Current Mongoose Model file:**
+[PASTE YOUR MODEL CODE HERE]
+
+**2. My Current Controller/Route file:**
+[PASTE YOUR CONTROLLER/ROUTE CODE HERE]
+
+**3. My Current Frontend Component (React):**
+[PASTE YOUR REACT COMPONENT CODE HERE]
